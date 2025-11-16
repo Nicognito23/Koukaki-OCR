@@ -1,0 +1,154 @@
+@use "mixins" as m;
+
+/* ===================== Variables ===================== */
+:root {
+  --fade-stagger: .10s;   /* cascade légère au chargement */
+  --title-stagger: .20s;  /* décalage entre mots des titres au scroll */
+}
+
+/* ===================================================== */
+/* 1) Fade-in AU CHARGEMENT — opacity ONLY (safe)        */
+/* ===================================================== */
+main > section,
+main > article {
+  opacity: 0;
+  @include m.transition(opacity);
+  will-change: opacity;
+}
+
+/* JS off → tout visible */
+.no-js main > section,
+.no-js main > article { opacity: 1 !important; }
+
+/* Quand <html> a .js.is-loaded (géré par ton main.js) */
+.js.is-loaded main > section,
+.js.is-loaded main > article { opacity: 1; }
+
+/* Stagger des premiers blocs (ajuste 12→plus si besoin) */
+@for $i from 1 through 12 {
+  .js.is-loaded main > section:nth-of-type(#{$i}),
+  .js.is-loaded main > article:nth-of-type(#{$i}) {
+    transition-delay: calc(var(--fade-stagger) * (#{$i - 1}));
+  }
+}
+
+/* ===================================================== */
+/* 2) Titres animés AU SCROLL (par mot) — h2 & h3        */
+/* ===================================================== */
+:where(section, article) :is(h2, h3) .word {
+  display: inline-block;
+  opacity: 0;
+  transform: translateX(-10px); /* gauche → droite */
+  transition: opacity .60s ease-out, transform .60s ease-out;
+  will-change: opacity, transform;
+}
+
+/* L'observer ajoute .in sur le titre une fois visible */
+:where(section, article) :is(h2, h3).in .word {
+  opacity: 1;
+  transform: none;
+}
+
+/* Stagger générique (jusqu’à 16 mots) */
+@for $n from 2 through 16 {
+  :where(section, article) :is(h2, h3).in .word:nth-child(#{$n}) {
+    transition-delay: calc(var(--title-stagger) * (#{$n - 1}));
+  }
+}
+
+/* ===================================================== */
+/* 3) Fleurs en rotation — sans toucher au layout        */
+/* ===================================================== */
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.flower { animation: spin 20s linear infinite; transform-origin: 50% 50%; }
+
+.story h2::after,
+.story__article::after,
+#studio h2::before,
+#studio h2::after,
+.site-footer::before,
+.site-footer::after {
+  animation: spin 20s linear infinite;
+  transform-origin: 50% 50%;
+}
+
+/* Fleur hibiscus du footer (pseudo-élément du <ul>) */
+.site-footer ul::after {
+  display: inline-block;            /* pour que transform s'applique */
+  animation: spin 20s linear infinite;
+  transform-origin: 50% 50%;
+  will-change: transform;
+}
+
+/* ===================================================== */
+/* 4) Bannière : vidéo full-cover + logo sticky          */
+/* ===================================================== */
+.banner {
+  /* (parent gère background-image, min-height:806px, display:flex, align-items:center) */
+  position: relative;          /* ancre l’absolu de la vidéo */
+  overflow: visible;           /* ⚠ sticky exige overflow:visible sur l'ancêtre */
+}
+
+.banner__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;           /* mêmes dimensions visuelles que banner.png */
+  z-index: 0;
+  pointer-events: none;        /* ne capte pas la souris */
+  transform: none !important;  /* sécurité */
+}
+
+/* Logo : centré dans la bannière, et sticky quand on descend */
+.banner__logo {
+  position: sticky;
+  top: clamp(0.5rem, 5vh, 2rem);  /* ajuste si tu as un header fixe (ex: 72px) */
+  z-index: 5;
+
+  align-self: center;             /* centre verticalement dans le flex parent */
+  display: block;
+  margin-inline: auto;            /* centre horizontalement */
+  transform: none !important;     /* pas de transform sur sticky */
+}
+
+/* WP admin bar */
+body.admin-bar .banner__logo { top: 46px; }
+@media (min-width: 783px) { body.admin-bar .banner__logo { top: 32px; } }
+
+/* empêcher la section suivante de “mordre” la bannière */
+.banner + #story,
+.banner + .story {
+  margin-top: 0;
+  position: relative;
+  z-index: 0;
+}
+
+/* ===================================================== */
+/* 5) Accessibilité / Reduce Motion                      */
+/* ===================================================== */
+@include m.reduce-motion {
+  .flower,
+  .story h2::after,
+  .story__article::after,
+  #studio h2::before,
+  #studio h2::after,
+  .site-footer::before,
+  .site-footer::after,
+  .site-footer ul::after {        /* coupe aussi la fleur du footer */
+    animation: none !important;
+  }
+
+  :where(section, article) :is(h2, h3) .word {
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  main > section,
+  main > article {
+    transition: none !important;
+    opacity: 1 !important;
+  }
+}

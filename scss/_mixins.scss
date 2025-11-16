@@ -1,0 +1,22 @@
+// scss/_mixins.scss
+@use "sass:map";
+@use "variables" as v;
+
+/* Media query : @include m.mq(md) { ... } */
+@mixin mq($from) {
+  $bp: map.get(v.$breakpoints, $from);
+  @if $bp == null {
+    @error "Breakpoint `#{$from}` introuvable dans v.$breakpoints.";
+  }
+  @media (min-width: $bp) { @content; }
+}
+
+/* Transition homogène : @include m.transition(opacity); */
+@mixin transition($prop, $dur: v.$duration-med, $ease: v.$easing) {
+  transition: #{$prop} #{$dur} #{$ease};
+}
+
+/* Accessibilité : @include m.reduce-motion { ... } */
+@mixin reduce-motion() {
+  @media (prefers-reduced-motion: reduce) { @content; }
+}

@@ -1,0 +1,12 @@
+// _variables.scss
+// === Animations ===
+$duration-fast: .4s;   // petites transitions (hover, micro-mouvements)
+$duration-med:  .9s;   // nos fades principaux (sections au chargement)
+$easing:        ease;  // courbe d'accélération simple et douce
+
+// === Breakpoints (on les utilisera plus tard) ===
+$breakpoints: (
+  sm: 480px,
+  md: 768px,
+  lg: 1024px
+);

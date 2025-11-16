@@ -1,0 +1,19 @@
+# Node modules
+node_modules/
+
+# Fichiers de compilation
+*.css.map
+.sass-cache/
+
+# Fichiers système
+.DS_Store
+Thumbs.db
+
+# Fichiers d'éditeur
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Fichiers WordPress
+*.log

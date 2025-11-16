@@ -1,0 +1,27 @@
+@use 'mixins' as m;
+
+#place {
+    position: relative;
+    overflow: hidden;
+    
+    .cloud {
+        position: absolute;
+        z-index: 1;
+        
+        &--big {
+            width: 316px;
+            height: 122px;
+            top: 70px;      // Ajuste cette valeur
+            right: -30px;   // Ajuste cette valeur
+            opacity: 0.8;
+        }
+        
+        &--little {
+            width: 142px;
+            height: auto;
+            top: 250px;      // Ajuste cette valeur
+            left: 933px;    // Ajuste cette valeur
+            opacity: 0.7;
+        }
+    }
+}

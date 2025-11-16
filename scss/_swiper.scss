@@ -1,0 +1,85 @@
+/**
+ * Styles pour le carrousel Swiper
+ */
+
+// Force le layout en block
+.story #characters {
+    display: block !important;
+}
+
+// ✅ Aligne TOUT le h3 (texte + background) à gauche
+.story #characters h3 {
+    text-align: left !important;
+    background-position: left center !important; // ✅ L'ombre orange suit le texte
+    padding-left: 1em; // ✅ Réduit le padding (était 6em)
+}
+
+#characters {
+    padding-left: 10em; // ✅ Décale tout vers la droite
+}
+
+.swiper {
+    max-width: 1440px;
+    width: 100vw;
+    height: 100%;
+    padding-top: 50px;
+    padding-bottom: 50px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.swiper-slide {
+    background-position: center;
+    background-size: cover;
+    width: 400px !important;
+    height: 475px !important;
+    
+    img {
+        display: block;
+        width: 400px;
+        height: 400px;
+        object-fit: cover;
+        border-radius: 50%;
+    }
+    
+    figcaption {
+        margin-top: 1em;
+        font-family: "Quicksand", sans-serif;
+        font-size: 1.5rem;
+        font-weight: 600;
+        color: #333;
+        text-align: center; // ✅ Centre les noms des personnages
+    }
+}
+
+@media (max-width: 920px) {
+    .swiper-slide {
+        width: 300px !important;
+        height: 375px !important;
+        
+        img {
+            width: 300px;
+            height: 300px;
+        }
+    }
+    
+    .story #characters h3 {
+        padding-left: 2em;
+    }
+}
+
+@media (max-width: 700px) {
+    .swiper-slide {
+        width: 200px !important;
+        height: 275px !important;
+        
+        img {
+            width: 200px;
+            height: 200px;
+        }
+    }
+    
+    .story #characters h3 {
+        padding-left: 1em;
+    }
+}
